@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>公众号编辑器 MVP</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f8f6b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='white' font-family='Arial'%3E微%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="left-panel" aria-label="样式和主题">
+        <div class="brand">
+          <div class="brand-mark">微</div>
+          <div>
+            <h1>公众号编辑器</h1>
+            <p>写稿、排版、预览、复制</p>
+          </div>
+        </div>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <h2>主题色</h2>
+          </div>
+          <div class="color-grid" aria-label="选择主题色">
+            <button class="color-swatch active" data-color="#0f8f6b" style="--swatch: #0f8f6b" aria-label="松石绿"></button>
+            <button class="color-swatch" data-color="#d64b3a" style="--swatch: #d64b3a" aria-label="朱砂红"></button>
+            <button class="color-swatch" data-color="#2563eb" style="--swatch: #2563eb" aria-label="品牌蓝"></button>
+            <button class="color-swatch" data-color="#8b5a2b" style="--swatch: #8b5a2b" aria-label="咖啡棕"></button>
+            <button class="color-swatch" data-color="#111827" style="--swatch: #111827" aria-label="雅黑"></button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <h2>免费工具箱</h2>
+          </div>
+          <div class="tool-grid">
+            <button class="tool-card" data-tool="cleanArticle">
+              <strong>文章清洗</strong>
+              <small>清除脏样式</small>
+            </button>
+            <button class="tool-card" data-tool="titlePack">
+              <strong>标题样式</strong>
+              <small>生成标题组</small>
+            </button>
+            <button class="tool-card" data-tool="endingPack">
+              <strong>结尾引导</strong>
+              <small>关注/点赞/转发</small>
+            </button>
+            <button class="tool-card" data-tool="qrCard">
+              <strong>二维码卡片</strong>
+              <small>品牌结尾区</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <h2>样式模块</h2>
+          </div>
+          <div class="style-list">
+            <button class="style-card" data-template="headline">
+              <span class="style-kicker">标题</span>
+              <strong>重点标题</strong>
+              <small>适合章节、小标题</small>
+            </button>
+            <button class="style-card" data-template="quote">
+              <span class="style-kicker">引用</span>
+              <strong>观点引用</strong>
+              <small>突出金句和结论</small>
+            </button>
+            <button class="style-card" data-template="notice">
+              <span class="style-kicker">提示</span>
+              <strong>信息提示框</strong>
+              <small>适合活动和通知</small>
+            </button>
+            <button class="style-card" data-template="image">
+              <span class="style-kicker">图片</span>
+              <strong>图片占位</strong>
+              <small>保留公众号配图位置</small>
+            </button>
+            <button class="style-card" data-template="video">
+              <span class="style-kicker">视频</span>
+              <strong>视频模块</strong>
+              <small>嵌入视频封面和链接</small>
+            </button>
+            <button class="style-card" data-template="follow">
+              <span class="style-kicker">转化</span>
+              <strong>引导关注</strong>
+              <small>结尾关注和二维码</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <h2>布局库</h2>
+          </div>
+          <div class="style-list">
+            <button class="style-card layout-card" data-layout="cover">
+              <span class="style-kicker">图文</span>
+              <strong>封面图 + 标题 + 摘要</strong>
+              <small>适合文章开头</small>
+            </button>
+            <button class="style-card layout-card" data-layout="mediaText">
+              <span class="style-kicker">组合</span>
+              <strong>图片 + 小标题 + 正文</strong>
+              <small>适合产品、活动、案例</small>
+            </button>
+            <button class="style-card layout-card" data-layout="gallery">
+              <span class="style-kicker">图片</span>
+              <strong>双图展示布局</strong>
+              <small>适合前后对比和清单</small>
+            </button>
+            <button class="style-card layout-card" data-layout="nineGrid">
+              <span class="style-kicker">图片</span>
+              <strong>九宫格图片布局</strong>
+              <small>适合活动现场和案例集</small>
+            </button>
+            <button class="style-card layout-card" data-layout="videoFeature">
+              <span class="style-kicker">视频</span>
+              <strong>视频 + 标题 + 说明</strong>
+              <small>适合课程、直播、采访</small>
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="toolbar" aria-label="编辑工具">
+            <button class="icon-button" data-command="bold" title="加粗"><strong>B</strong></button>
+            <button class="icon-button" data-command="formatBlock" data-value="h2" title="二级标题">H2</button>
+            <button class="icon-button" data-command="formatBlock" data-value="blockquote" title="引用">“”</button>
+            <button class="icon-button" data-command="insertUnorderedList" title="列表">☰</button>
+            <button class="icon-button" id="insertDivider" title="分割线">—</button>
+            <label class="icon-button file-button" for="imageUpload" title="上传图片">图</label>
+            <button class="icon-button" id="insertVideoButton" title="插入视频">▶</button>
+            <button class="icon-button danger-button" id="deleteModuleButton" title="删除选中模块">×</button>
+            <label class="visually-hidden" for="imageUpload">选择要插入的图片</label>
+            <input id="imageUpload" class="visually-hidden" type="file" accept="image/*" />
+          </div>
+          <div class="actions">
+            <button class="ghost-button" id="loadSample">示例稿件</button>
+            <button class="primary-button" id="autoLayout">一键排版</button>
+            <button class="ghost-button" id="copyHtml">复制到公众号</button>
+          </div>
+        </header>
+
+        <section class="editor-layout">
+          <div class="editor-column">
+            <div class="input-card">
+              <label for="plainInput">粘贴原稿</label>
+              <textarea id="plainInput" placeholder="把文章、Markdown 或会议纪要粘贴到这里，然后点击一键排版。"></textarea>
+            </div>
+
+            <div class="link-card">
+              <div class="link-field">
+                <label for="imageUrlInput">图片链接</label>
+                <div class="inline-control">
+                  <input id="imageUrlInput" type="url" placeholder="https://example.com/image.jpg" />
+                  <button class="ghost-button" id="applyImageUrl">应用图片</button>
+                </div>
+              </div>
+              <div class="link-field">
+                <label for="videoUrlInput">视频链接</label>
+                <div class="inline-control">
+                  <input id="videoUrlInput" type="url" placeholder="https://example.com/video" />
+                </div>
+              </div>
+              <div class="link-field">
+                <label for="videoCoverInput">视频封面图</label>
+                <div class="inline-control">
+                  <input id="videoCoverInput" type="url" placeholder="https://example.com/cover.jpg" />
+                  <button class="ghost-button" id="applyVideoUrl">应用视频</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-card">
+              <div class="editor-meta">
+                <span>编辑区</span>
+                <span id="wordCount">0 字</span>
+              </div>
+              <article id="editor" class="wechat-article" contenteditable="true" aria-label="公众号文章编辑区">
+                <h2>从这里开始写公众号文章</h2>
+                <p>你可以直接编辑正文，也可以在左侧插入常用样式。点击“一键排版”会把上方原稿转成适合公众号阅读的图文结构。</p>
+                <blockquote>好的公众号编辑器，应该先降低排版和发布成本，再逐步扩展到选题、写作和运营。</blockquote>
+              </article>
+            </div>
+
+            <div class="inspector-card">
+              <div class="editor-meta">
+                <span>公众号兼容检测</span>
+                <span id="healthScore">待检测</span>
+              </div>
+              <div class="metric-grid">
+                <div class="metric-item">
+                  <strong id="htmlLengthMetric">0</strong>
+                  <span>HTML 字符</span>
+                </div>
+                <div class="metric-item">
+                  <strong id="imageMetric">0</strong>
+                  <span>图片</span>
+                </div>
+                <div class="metric-item">
+                  <strong id="linkMetric">0</strong>
+                  <span>链接</span>
+                </div>
+                <div class="metric-item">
+                  <strong id="moduleMetric">0</strong>
+                  <span>模块</span>
+                </div>
+              </div>
+              <ul id="issueList" class="issue-list"></ul>
+            </div>
+          </div>
+
+          <aside class="preview-column" aria-label="手机预览">
+            <div class="phone-frame">
+              <div class="phone-top"></div>
+              <div class="phone-screen">
+                <div class="preview-title">手机预览</div>
+                <article id="preview" class="wechat-article"></article>
+              </div>
+            </div>
+            <div class="status" id="status">已准备好</div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

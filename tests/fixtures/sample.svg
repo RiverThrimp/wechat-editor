@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0f8f6b"/>
+  <rect x="32" y="32" width="576" height="296" rx="18" fill="#ffffff" opacity="0.16"/>
+  <text x="320" y="178" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="700" text-anchor="middle">公众号配图</text>
+  <text x="320" y="226" fill="#dff7ef" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">Upload Preview</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "wechat-editor-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A runnable MVP for a WeChat official account article editor.",
+  "scripts": {
+    "dev": "python3 -m http.server 5173",
+    "start": "python3 -m http.server 5173",
+    "test:e2e": "node tests/smoke.test.mjs"
+  }
+}
